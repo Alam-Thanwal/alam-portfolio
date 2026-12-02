@@ -129,7 +129,7 @@ ${formData.message}
               </a>
 
               <a
-                href="https://wa.me/8600780576"
+                href="https://wa.me/+918600780576"
                 target="_blank"
                 rel="noreferrer"
               >

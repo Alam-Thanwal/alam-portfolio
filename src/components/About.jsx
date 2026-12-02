@@ -2,8 +2,9 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import { ArrowUpRight } from "lucide-react";
 import "./About.css";
+import API from "../api";
 
-const API_URL = `${import.meta.env.VITE_API_URL}/api/about`;
+// const API_URL = `${import.meta.env.VITE_API_URL}/api/about`;
 
 function About() {
   const [about, setAbout] = useState(null);
@@ -16,7 +17,7 @@ function About() {
         setLoading(true);
         setError("");
 
-        const response = await axios.get(API_URL);
+        const response =await API.get("/about");
 
         setAbout(response.data);
       } catch (err) {

@@ -1,8 +1,9 @@
+
 import { useEffect, useState } from "react";
 import { LockKeyhole, ArrowLeft } from "lucide-react";
-import axios from "axios";
 import { Link, useNavigate } from "react-router-dom";
 
+import API from "../api";
 import "./AdminLogin.css";
 
 function AdminLogin() {
@@ -13,7 +14,6 @@ function AdminLogin() {
   const [error, setError] = useState("");
 
   const navigate = useNavigate();
-
 
   /* =========================
      ALREADY LOGGED IN
@@ -30,7 +30,6 @@ function AdminLogin() {
     }
   }, [navigate]);
 
-
   /* =========================
      LOGIN
   ========================= */
@@ -42,39 +41,33 @@ function AdminLogin() {
       setLoading(true);
       setError("");
 
-      const response = await axios.post(
-        "http://localhost:5000/api/auth/login",
-        {
-          email,
-          password,
-        }
-      );
+      const response = await API.post("/auth/login", {
+        email,
+        password,
+      });
 
-      /* SAVE AUTH */
+      // Validate login response
+      if (!response.data?.token || !response.data?.admin) {
+        throw new Error("Invalid login response from server.");
+      }
 
-      localStorage.setItem(
-        "token",
-        response.data.token
-      );
+      // Save authentication
+      localStorage.setItem("token", response.data.token);
 
       localStorage.setItem(
         "admin",
         JSON.stringify(response.data.admin)
       );
 
-
-      /* GO TO DASHBOARD
-         WITHOUT KEEPING LOGIN PAGE IN HISTORY
-      */
-
+      // Navigate to dashboard
       navigate("/admin/dashboard", {
         replace: true,
       });
 
     } catch (err) {
-
       setError(
         err.response?.data?.message ||
+        err.message ||
         "Login failed. Please try again."
       );
 
@@ -83,59 +76,39 @@ function AdminLogin() {
     }
   };
 
-
   return (
     <div className="admin-login-page">
 
-      {/* =========================
-          LIQUID BACKGROUND
-      ========================= */}
+      {/* LIQUID BACKGROUND */}
 
       <div className="admin-liquid admin-liquid-one"></div>
-
       <div className="admin-liquid admin-liquid-two"></div>
-
       <div className="admin-liquid admin-liquid-three"></div>
 
-
-      {/* =========================
-          LOGIN CARD
-      ========================= */}
+      {/* LOGIN CARD */}
 
       <div className="admin-login-card">
 
-        <Link
-          to="/"
-          className="admin-back"
-        >
+        <Link to="/" className="admin-back">
           <ArrowLeft size={17} />
           Back to Portfolio
         </Link>
-
 
         <div className="admin-login-icon">
           <LockKeyhole size={26} />
         </div>
 
-
         <p className="admin-label">
           PRIVATE ACCESS
         </p>
 
-
-        <h1>
-          Only Alam
-        </h1>
-
+        <h1>Only Alam</h1>
 
         <p className="admin-subtitle">
           This area is restricted to the portfolio owner.
         </p>
 
-
-        {/* =========================
-            LOGIN FORM
-        ========================= */}
+        {/* LOGIN FORM */}
 
         <form
           className="admin-login-form"
@@ -146,43 +119,41 @@ function AdminLogin() {
 
           <div className="admin-input-group">
 
-            <label>
+            <label htmlFor="admin-email">
               Email
             </label>
 
             <input
+              id="admin-email"
               type="email"
               placeholder="Enter your email"
               value={email}
-              onChange={(e) =>
-                setEmail(e.target.value)
-              }
+              onChange={(e) => setEmail(e.target.value)}
+              autoComplete="username"
               required
             />
 
           </div>
-
 
           {/* PASSWORD */}
 
           <div className="admin-input-group">
 
-            <label>
+            <label htmlFor="admin-password">
               Password
             </label>
 
             <input
+              id="admin-password"
               type="password"
               placeholder="Enter your password"
               value={password}
-              onChange={(e) =>
-                setPassword(e.target.value)
-              }
+              onChange={(e) => setPassword(e.target.value)}
+              autoComplete="current-password"
               required
             />
 
           </div>
-
 
           {/* ERROR */}
 
@@ -192,7 +163,6 @@ function AdminLogin() {
             </p>
           )}
 
-
           {/* LOGIN BUTTON */}
 
           <button
@@ -200,18 +170,12 @@ function AdminLogin() {
             className="admin-login-button"
             disabled={loading}
           >
-
             <LockKeyhole size={17} />
 
-            {loading
-              ? "Logging in..."
-              : "Login"
-            }
-
+            {loading ? "Logging in..." : "Login"}
           </button>
 
         </form>
-
 
         <p className="admin-security">
           🔒 Secure admin access

@@ -5,8 +5,9 @@ import {
 import { useEffect, useRef, useState } from "react";
 import axios from "axios";
 import "./Experience.css";
+import API from "../api";
 
-const API_URL = `${import.meta.env.VITE_API_URL}/api/experiences`;
+// const API_URL = `${import.meta.env.VITE_API_URL}/api/experiences`;
 
 function Experience() {
   const [experiences, setExperiences] =
@@ -34,8 +35,7 @@ function Experience() {
         setLoading(true);
         setError("");
 
-        const response =
-          await axios.get(API_URL);
+        const response =await API.get("/experiences");
 
         setExperiences(response.data);
       } catch (err) {

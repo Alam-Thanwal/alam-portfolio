@@ -1,5 +1,7 @@
+
 import { useEffect, useState } from "react";
-import axios from "axios";
+import API from "../api";
+
 import {
   ArrowLeft,
   FolderKanban,
@@ -8,10 +10,9 @@ import {
   Trash2,
   X,
 } from "lucide-react";
+
 import { Link } from "react-router-dom";
 import "./AdminProjects.css";
-
-const API_URL = "http://localhost:5000/api/projects";
 
 const emptyForm = {
   title: "",
@@ -35,19 +36,48 @@ function AdminProjects() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
+  const [selectedImagePreview, setSelectedImagePreview] = useState("");
+
   const token = localStorage.getItem("token");
 
-  // =========================
-  // FETCH PROJECTS
-  // =========================
+  /* =========================
+     IMAGE PREVIEW
+  ========================= */
+
+  useEffect(() => {
+    if (!(form.image instanceof File)) {
+      setSelectedImagePreview("");
+      return;
+    }
+
+    const previewUrl = URL.createObjectURL(form.image);
+
+    setSelectedImagePreview(previewUrl);
+
+    return () => {
+      URL.revokeObjectURL(previewUrl);
+    };
+  }, [form.image]);
+
+  /* =========================
+     FETCH PROJECTS
+  ========================= */
+
   const fetchProjects = async () => {
     try {
       setFetching(true);
       setError("");
 
-      const response = await axios.get(API_URL);
+      const response = await API.get("/projects");
 
-      setProjects(response.data);
+      const projectsData = Array.isArray(response.data)
+        ? response.data
+        : Array.isArray(response.data?.projects)
+        ? response.data.projects
+        : [];
+
+      setProjects(projectsData);
+
     } catch (err) {
       console.error("Failed to fetch projects:", err);
 
@@ -64,18 +94,40 @@ function AdminProjects() {
     fetchProjects();
   }, []);
 
-  // =========================
-  // INPUT CHANGE
-  // =========================
+  /* =========================
+     INPUT CHANGE
+  ========================= */
+
   const handleChange = (e) => {
-    const { name, value, type, checked, files } = e.target;
+    const {
+      name,
+      value,
+      type,
+      checked,
+      files,
+    } = e.target;
 
     if (type === "file") {
       const file = files?.[0];
 
+      if (!file) return;
+
+      if (!file.type.startsWith("image/")) {
+        setError("Please select a valid image.");
+        e.target.value = "";
+        return;
+      }
+
+      if (file.size > 5 * 1024 * 1024) {
+        setError("Image size must be less than 5MB.");
+        e.target.value = "";
+        return;
+      }
+
+      setError("");
       setForm((prev) => ({
         ...prev,
-        image: file || "",
+        image: file,
       }));
 
       return;
@@ -87,9 +139,10 @@ function AdminProjects() {
     }));
   };
 
-  // =========================
-  // SUBMIT
-  // =========================
+  /* =========================
+     SUBMIT PROJECT
+  ========================= */
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -132,27 +185,12 @@ function AdminProjects() {
         JSON.stringify(techStackArray)
       );
 
-      formData.append(
-        "liveUrl",
-        form.liveUrl.trim()
-      );
+      formData.append("liveUrl", form.liveUrl.trim());
+      formData.append("githubUrl", form.githubUrl.trim());
+      formData.append("featured", String(form.featured));
+      formData.append("order", String(Number(form.order) || 0));
 
-      formData.append(
-        "githubUrl",
-        form.githubUrl.trim()
-      );
-
-      formData.append(
-        "featured",
-        form.featured
-      );
-
-      formData.append(
-        "order",
-        Number(form.order) || 0
-      );
-
-      // Only send image if a NEW file was selected
+      // Upload only when a new image is selected
       if (form.image instanceof File) {
         formData.append("image", form.image);
       }
@@ -164,16 +202,16 @@ function AdminProjects() {
       };
 
       if (editingId) {
-        await axios.put(
-          `${API_URL}/${editingId}`,
+        await API.put(
+          `/projects/${editingId}`,
           formData,
           config
         );
 
         setMessage("Project updated successfully.");
       } else {
-        await axios.post(
-          API_URL,
+        await API.post(
+          "/projects",
           formData,
           config
         );
@@ -181,26 +219,18 @@ function AdminProjects() {
         setMessage("Project created successfully.");
       }
 
-      // ==================================
-      // IMPORTANT:
-      // REFRESH PROJECTS AFTER SAVE
-      // ==================================
       await fetchProjects();
 
-      // Reset form
       setForm(emptyForm);
       setEditingId(null);
 
-      // Scroll to projects list
       window.scrollTo({
         top: 0,
         behavior: "smooth",
       });
+
     } catch (err) {
-      console.error(
-        "Project save error:",
-        err
-      );
+      console.error("Project save error:", err);
 
       setError(
         err.response?.data?.message ||
@@ -211,17 +241,19 @@ function AdminProjects() {
     }
   };
 
-  // =========================
-  // EDIT
-  // =========================
+  /* =========================
+     EDIT PROJECT
+  ========================= */
+
   const startEdit = (project) => {
     setEditingId(project._id);
 
     setForm({
       title: project.title || "",
       description: project.description || "",
-      techStack:
-        project.techStack?.join(", ") || "",
+      techStack: Array.isArray(project.techStack)
+        ? project.techStack.join(", ")
+        : "",
       image: "",
       liveUrl: project.liveUrl || "",
       githubUrl: project.githubUrl || "",
@@ -238,9 +270,10 @@ function AdminProjects() {
     });
   };
 
-  // =========================
-  // CANCEL EDIT
-  // =========================
+  /* =========================
+     CANCEL EDIT
+  ========================= */
+
   const cancelEdit = () => {
     setEditingId(null);
     setForm(emptyForm);
@@ -249,48 +282,43 @@ function AdminProjects() {
     setError("");
   };
 
-  // =========================
-  // DELETE
-  // =========================
+  /* =========================
+     DELETE PROJECT
+  ========================= */
+
   const handleDelete = async (id) => {
     const confirmDelete = window.confirm(
       "Are you sure you want to delete this project?"
     );
 
-    if (!confirmDelete) {
-      return;
-    }
+    if (!confirmDelete) return;
 
     try {
       setError("");
       setMessage("");
 
-      await axios.delete(
-        `${API_URL}/${id}`,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+      if (!token) {
+        setError("Admin session expired. Please login again.");
+        return;
+      }
 
-      // Refresh list after delete
+      await API.delete(`/projects/${id}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
       await fetchProjects();
 
-      setMessage(
-        "Project deleted successfully."
-      );
+      setMessage("Project deleted successfully.");
 
-      // If deleted project was being edited
       if (editingId === id) {
         setEditingId(null);
         setForm(emptyForm);
       }
+
     } catch (err) {
-      console.error(
-        "Delete project error:",
-        err
-      );
+      console.error("Delete project error:", err);
 
       setError(
         err.response?.data?.message ||
@@ -299,9 +327,10 @@ function AdminProjects() {
     }
   };
 
-  // =========================
-  // LOGOUT
-  // =========================
+  /* =========================
+     LOGOUT
+  ========================= */
+
   const handleLogout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("admin");
@@ -309,24 +338,33 @@ function AdminProjects() {
     window.location.href = "/admin/login";
   };
 
-  // =========================
-  // IMAGE PREVIEW
-  // =========================
-  const selectedImagePreview =
-    form.image instanceof File
-      ? URL.createObjectURL(form.image)
-      : "";
+  /* =========================
+     CURRENT EDITING IMAGE
+  ========================= */
+
+  const currentProject = editingId
+    ? projects.find((project) => project._id === editingId)
+    : null;
+
+  /* =========================
+     UI
+  ========================= */
 
   return (
     <div className="admin-projects-page">
-      {/* Liquid Background */}
+
+      {/* LIQUID BACKGROUND */}
+
       <div className="admin-projects-liquid admin-projects-liquid-one"></div>
       <div className="admin-projects-liquid admin-projects-liquid-two"></div>
       <div className="admin-projects-liquid admin-projects-liquid-three"></div>
 
       <div className="admin-projects-container">
+
         {/* HEADER */}
+
         <div className="admin-projects-header">
+
           <div>
             <Link
               to="/admin/dashboard"
@@ -356,9 +394,11 @@ function AdminProjects() {
           >
             Logout
           </button>
+
         </div>
 
-        {/* MESSAGE */}
+        {/* MESSAGES */}
+
         {message && (
           <div className="admin-projects-message success">
             {message}
@@ -371,20 +411,19 @@ function AdminProjects() {
           </div>
         )}
 
-        {/* FORM PANEL */}
+        {/* PROJECT FORM */}
+
         <section className="admin-project-panel">
+
           <div className="admin-project-panel-header">
+
             <div>
               <p className="admin-projects-label">
-                {editingId
-                  ? "EDIT PROJECT"
-                  : "NEW PROJECT"}
+                {editingId ? "EDIT PROJECT" : "NEW PROJECT"}
               </p>
 
               <h2>
-                {editingId
-                  ? "Update Project"
-                  : "Add Project"}
+                {editingId ? "Update Project" : "Add Project"}
               </h2>
             </div>
 
@@ -398,17 +437,18 @@ function AdminProjects() {
                 <X size={20} />
               </button>
             )}
+
           </div>
 
           <form
             className="admin-project-form"
             onSubmit={handleSubmit}
           >
+
             {/* TITLE */}
+
             <div className="admin-form-group">
-              <label htmlFor="title">
-                Project Title
-              </label>
+              <label htmlFor="title">Project Title</label>
 
               <input
                 id="title"
@@ -422,10 +462,9 @@ function AdminProjects() {
             </div>
 
             {/* DESCRIPTION */}
+
             <div className="admin-form-group">
-              <label htmlFor="description">
-                Description
-              </label>
+              <label htmlFor="description">Description</label>
 
               <textarea
                 id="description"
@@ -439,10 +478,9 @@ function AdminProjects() {
             </div>
 
             {/* TECH STACK */}
+
             <div className="admin-form-group">
-              <label htmlFor="techStack">
-                Tech Stack
-              </label>
+              <label htmlFor="techStack">Tech Stack</label>
 
               <input
                 id="techStack"
@@ -459,10 +497,9 @@ function AdminProjects() {
             </div>
 
             {/* IMAGE */}
+
             <div className="admin-form-group">
-              <label htmlFor="image">
-                Project Image
-              </label>
+              <label htmlFor="image">Project Image</label>
 
               <input
                 id="image"
@@ -476,7 +513,6 @@ function AdminProjects() {
                 JPG, PNG, WEBP — maximum 5MB.
               </small>
 
-              {/* NEW IMAGE PREVIEW */}
               {selectedImagePreview && (
                 <div className="admin-image-preview">
                   <p>New Image Preview</p>
@@ -488,35 +524,19 @@ function AdminProjects() {
                 </div>
               )}
 
-              {/* EXISTING IMAGE WHEN EDITING */}
               {!selectedImagePreview &&
                 editingId &&
-                (() => {
-                  const currentProject =
-                    projects.find(
-                      (project) =>
-                        project._id === editingId
-                    );
+                currentProject?.image && (
+                  <div className="admin-image-preview">
+                    <p>Current Image</p>
 
-                  if (!currentProject?.image) {
-                    return null;
-                  }
+                    <img
+                      src={currentProject.image}
+                      alt={currentProject.title}
+                    />
+                  </div>
+                )}
 
-                  return (
-                    <div className="admin-image-preview">
-                      <p>Current Image</p>
-
-                      <img
-                        src={currentProject.image}
-                        alt={
-                          currentProject.title
-                        }
-                      />
-                    </div>
-                  );
-                })()}
-
-              {/* SELECTED FILE NAME */}
               {form.image instanceof File && (
                 <p className="admin-selected-image">
                   Selected: {form.image.name}
@@ -525,10 +545,9 @@ function AdminProjects() {
             </div>
 
             {/* LIVE URL */}
+
             <div className="admin-form-group">
-              <label htmlFor="liveUrl">
-                Live Demo URL
-              </label>
+              <label htmlFor="liveUrl">Live Demo URL</label>
 
               <input
                 id="liveUrl"
@@ -541,10 +560,9 @@ function AdminProjects() {
             </div>
 
             {/* GITHUB URL */}
+
             <div className="admin-form-group">
-              <label htmlFor="githubUrl">
-                GitHub URL
-              </label>
+              <label htmlFor="githubUrl">GitHub URL</label>
 
               <input
                 id="githubUrl"
@@ -556,11 +574,10 @@ function AdminProjects() {
               />
             </div>
 
-            {/* ORDER */}
+            {/* DISPLAY ORDER */}
+
             <div className="admin-form-group">
-              <label htmlFor="order">
-                Display Order
-              </label>
+              <label htmlFor="order">Display Order</label>
 
               <input
                 id="order"
@@ -573,6 +590,7 @@ function AdminProjects() {
             </div>
 
             {/* FEATURED */}
+
             <label className="admin-project-checkbox">
               <input
                 type="checkbox"
@@ -581,13 +599,13 @@ function AdminProjects() {
                 onChange={handleChange}
               />
 
-              <span>
-                Show as Featured Project
-              </span>
+              <span>Show as Featured Project</span>
             </label>
 
             {/* BUTTONS */}
+
             <div className="admin-project-form-actions">
+
               <button
                 type="submit"
                 className="admin-save-project"
@@ -612,13 +630,18 @@ function AdminProjects() {
                   Cancel
                 </button>
               )}
+
             </div>
+
           </form>
         </section>
 
         {/* PROJECT LIST */}
+
         <section className="admin-projects-section">
+
           <div className="admin-projects-section-header">
+
             <div>
               <p className="admin-projects-label">
                 YOUR WORK
@@ -629,158 +652,159 @@ function AdminProjects() {
 
             <span className="admin-project-count">
               {projects.length}{" "}
-              {projects.length === 1
-                ? "Project"
-                : "Projects"}
+              {projects.length === 1 ? "Project" : "Projects"}
             </span>
+
           </div>
 
-          {/* LOADING */}
           {fetching && (
             <div className="admin-projects-empty">
               Loading projects...
             </div>
           )}
 
-          {/* EMPTY */}
-          {!fetching &&
-            projects.length === 0 && (
-              <div className="admin-projects-empty">
-                <FolderKanban size={35} />
+          {!fetching && projects.length === 0 && (
+            <div className="admin-projects-empty">
+              <FolderKanban size={35} />
 
-                <h3>No projects yet</h3>
+              <h3>No projects yet</h3>
 
-                <p>
-                  Add your first project using
-                  the form above.
-                </p>
-              </div>
-            )}
+              <p>
+                Add your first project using the form above.
+              </p>
+            </div>
+          )}
 
-          {/* PROJECTS */}
-          {!fetching &&
-            projects.length > 0 && (
-              <div className="admin-projects-list">
-                {projects.map((project) => (
-                  <article
-                    className="admin-project-card"
-                    key={project._id}
-                  >
-                    {/* IMAGE */}
-                    {project.image ? (
-                      <div className="admin-project-image">
-                        <img
-                          src={project.image}
-                          alt={project.title}
-                        />
+          {!fetching && projects.length > 0 && (
+            <div className="admin-projects-list">
 
-                        {project.featured && (
-                          <span className="admin-project-featured">
-                            Featured
-                          </span>
-                        )}
+              {projects.map((project) => (
+
+                <article
+                  className="admin-project-card"
+                  key={project._id}
+                >
+
+                  {/* IMAGE */}
+
+                  {project.image ? (
+                    <div className="admin-project-image">
+
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                      />
+
+                      {project.featured && (
+                        <span className="admin-project-featured">
+                          Featured
+                        </span>
+                      )}
+
+                    </div>
+                  ) : (
+                    <div className="admin-project-image admin-project-no-image">
+
+                      <FolderKanban size={35} />
+
+                      {project.featured && (
+                        <span className="admin-project-featured">
+                          Featured
+                        </span>
+                      )}
+
+                    </div>
+                  )}
+
+                  {/* CONTENT */}
+
+                  <div className="admin-project-card-content">
+
+                    <div className="admin-project-card-top">
+                      <div>
+                        <h3>{project.title}</h3>
+
+                        <p>{project.description}</p>
                       </div>
-                    ) : (
-                      <div className="admin-project-image admin-project-no-image">
-                        <FolderKanban size={35} />
+                    </div>
 
-                        {project.featured && (
-                          <span className="admin-project-featured">
-                            Featured
-                          </span>
-                        )}
-                      </div>
-                    )}
+                    {/* TECH STACK */}
 
-                    {/* CONTENT */}
-                    <div className="admin-project-card-content">
-                      <div className="admin-project-card-top">
-                        <div>
-                          <h3>
-                            {project.title}
-                          </h3>
-
-                          <p>
-                            {project.description}
-                          </p>
-                        </div>
-                      </div>
-
-                      {/* TECH */}
-                      {project.techStack?.length >
-                        0 && (
+                    {Array.isArray(project.techStack) &&
+                      project.techStack.length > 0 && (
                         <div className="admin-project-tech">
-                          {project.techStack.map(
-                            (tech, index) => (
-                              <span
-                                key={`${project._id}-${index}`}
-                              >
-                                {tech}
-                              </span>
-                            )
-                          )}
+
+                          {project.techStack.map((tech, index) => (
+                            <span
+                              key={`${project._id}-${index}`}
+                            >
+                              {tech}
+                            </span>
+                          ))}
+
                         </div>
                       )}
 
-                      {/* LINKS */}
-                      <div className="admin-project-links">
-                        {project.liveUrl && (
-                          <a
-                            href={
-                              project.liveUrl
-                            }
-                            target="_blank"
-                            rel="noreferrer"
-                          >
-                            Live Demo
-                          </a>
-                        )}
+                    {/* LINKS */}
 
-                        {project.githubUrl && (
-                          <a
-                            href={
-                              project.githubUrl
-                            }
-                            target="_blank"
-                            rel="noreferrer"
-                          >
-                            GitHub
-                          </a>
-                        )}
-                      </div>
+                    <div className="admin-project-links">
 
-                      {/* ACTIONS */}
-                      <div className="admin-project-actions">
-                        <button
-                          type="button"
-                          className="admin-edit-project"
-                          onClick={() =>
-                            startEdit(project)
-                          }
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noreferrer"
                         >
-                          <Pencil size={16} />
-                          Edit
-                        </button>
+                          Live Demo
+                        </a>
+                      )}
 
-                        <button
-                          type="button"
-                          className="admin-delete-project"
-                          onClick={() =>
-                            handleDelete(
-                              project._id
-                            )
-                          }
+                      {project.githubUrl && (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noreferrer"
                         >
-                          <Trash2 size={16} />
-                          Delete
-                        </button>
-                      </div>
+                          GitHub
+                        </a>
+                      )}
+
                     </div>
-                  </article>
-                ))}
-              </div>
-            )}
+
+                    {/* ACTIONS */}
+
+                    <div className="admin-project-actions">
+
+                      <button
+                        type="button"
+                        className="admin-edit-project"
+                        onClick={() => startEdit(project)}
+                      >
+                        <Pencil size={16} />
+                        Edit
+                      </button>
+
+                      <button
+                        type="button"
+                        className="admin-delete-project"
+                        onClick={() => handleDelete(project._id)}
+                      >
+                        <Trash2 size={16} />
+                        Delete
+                      </button>
+
+                    </div>
+
+                  </div>
+                </article>
+
+              ))}
+
+            </div>
+          )}
+
         </section>
+
       </div>
     </div>
   );

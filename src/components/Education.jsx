@@ -5,8 +5,9 @@ import {
 import { useEffect, useRef, useState } from "react";
 import axios from "axios";
 import "./Education.css";
+import API from "../api";
 
-const API_URL = `${import.meta.env.VITE_API_URL}/api/education`;
+// const API_URL = `${import.meta.env.VITE_API_URL}/api/education`;
 
 function Education() {
   const [educations, setEducations] = useState([]);
@@ -27,7 +28,7 @@ function Education() {
         setLoading(true);
         setError("");
 
-        const response = await axios.get(API_URL);
+        const response =await API.get("/education");
 
         setEducations(response.data);
       } catch (err) {

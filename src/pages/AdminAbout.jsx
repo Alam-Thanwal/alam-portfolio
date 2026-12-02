@@ -1,9 +1,14 @@
-import { useEffect, useState } from "react";
-import { Upload, Image as ImageIcon, Save, LoaderCircle } from "lucide-react";
-import axios from "axios";
-import "./AdminAbout.css";
 
-const API_URL = "http://localhost:5000/api/about";
+import { useEffect, useState } from "react";
+import {
+  Upload,
+  Image as ImageIcon,
+  Save,
+  LoaderCircle,
+} from "lucide-react";
+
+import API from "../api";
+import "./AdminAbout.css";
 
 const defaultStats = [
   {
@@ -46,6 +51,10 @@ function AdminAbout() {
 
   const token = localStorage.getItem("token");
 
+  /* =========================
+     FETCH ABOUT
+  ========================= */
+
   useEffect(() => {
     fetchAbout();
   }, []);
@@ -55,9 +64,9 @@ function AdminAbout() {
       setLoading(true);
       setError("");
 
-      const response = await axios.get(API_URL);
+      const response = await API.get("/about");
 
-      const data = response.data;
+      const data = response.data?.about || response.data;
 
       setFormData({
         intro: data.intro || "WHO I AM",
@@ -70,7 +79,7 @@ function AdminAbout() {
         resumeUrl: data.resumeUrl || "",
         image: data.image || "",
         stats:
-          data.stats && data.stats.length > 0
+          Array.isArray(data.stats) && data.stats.length > 0
             ? data.stats
             : defaultStats,
       });
@@ -86,6 +95,10 @@ function AdminAbout() {
     }
   };
 
+  /* =========================
+     HANDLE INPUT CHANGE
+  ========================= */
+
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -94,6 +107,10 @@ function AdminAbout() {
       [name]: value,
     }));
   };
+
+  /* =========================
+     HANDLE STAT CHANGE
+  ========================= */
 
   const handleStatChange = (index, field, value) => {
     setFormData((prev) => {
@@ -110,6 +127,10 @@ function AdminAbout() {
       };
     });
   };
+
+  /* =========================
+     SELECT IMAGE
+  ========================= */
 
   const handleImageSelect = (e) => {
     const file = e.target.files?.[0];
@@ -135,6 +156,10 @@ function AdminAbout() {
     setImagePreview(previewUrl);
   };
 
+  /* =========================
+     UPLOAD IMAGE
+  ========================= */
+
   const handleImageUpload = async () => {
     if (!selectedImage) {
       setError("Please choose an image first.");
@@ -147,21 +172,23 @@ function AdminAbout() {
       setMessage("");
 
       const uploadData = new FormData();
-
       uploadData.append("image", selectedImage);
 
-      const response = await axios.post(
-        "http://localhost:5000/api/about/upload-image",
+      const response = await API.post(
+        "/about/upload-image",
         uploadData,
         {
           headers: {
             Authorization: `Bearer ${token}`,
-            "Content-Type": "multipart/form-data",
           },
         }
       );
 
       const imageUrl = response.data.imageUrl;
+
+      if (!imageUrl) {
+        throw new Error("Image URL not received from server.");
+      }
 
       setFormData((prev) => ({
         ...prev,
@@ -177,12 +204,17 @@ function AdminAbout() {
 
       setError(
         err.response?.data?.message ||
+          err.message ||
           "Image upload failed. Please try again."
       );
     } finally {
       setUploading(false);
     }
   };
+
+  /* =========================
+     SAVE ABOUT
+  ========================= */
 
   const handleSave = async (e) => {
     e.preventDefault();
@@ -192,23 +224,25 @@ function AdminAbout() {
       setError("");
       setMessage("");
 
-      const response = await axios.put(API_URL, formData, {
+      const response = await API.put("/about", formData, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
       });
 
+      const data = response.data?.about || response.data;
+
       setFormData((prev) => ({
         ...prev,
-        ...response.data,
+        ...data,
         stats:
-          response.data.stats && response.data.stats.length > 0
-            ? response.data.stats
+          Array.isArray(data.stats) && data.stats.length > 0
+            ? data.stats
             : prev.stats,
       }));
 
-      if (response.data.image) {
-        setImagePreview(response.data.image);
+      if (data.image) {
+        setImagePreview(data.image);
       }
 
       setMessage("About information saved successfully.");
@@ -224,6 +258,10 @@ function AdminAbout() {
     }
   };
 
+  /* =========================
+     LOADING
+  ========================= */
+
   if (loading) {
     return (
       <div className="admin-about-page">
@@ -237,9 +275,12 @@ function AdminAbout() {
 
   return (
     <div className="admin-about-page">
+
       <div className="admin-about-header">
         <div>
-          <p className="admin-about-eyebrow">PORTFOLIO CONTENT</p>
+          <p className="admin-about-eyebrow">
+            PORTFOLIO CONTENT
+          </p>
 
           <h1>About Me</h1>
 
@@ -250,9 +291,8 @@ function AdminAbout() {
       </div>
 
       <form onSubmit={handleSave}>
-        {/* =========================
-            BASIC INFORMATION
-        ========================= */}
+
+        {/* BASIC INFORMATION */}
 
         <section className="admin-about-card">
           <div className="admin-about-card-heading">
@@ -263,6 +303,7 @@ function AdminAbout() {
           </div>
 
           <div className="admin-about-grid">
+
             <div className="admin-field">
               <label>Intro</label>
 
@@ -310,12 +351,11 @@ function AdminAbout() {
                 placeholder="Write another paragraph..."
               />
             </div>
+
           </div>
         </section>
 
-        {/* =========================
-            PROFILE IMAGE
-        ========================= */}
+        {/* PROFILE IMAGE */}
 
         <section className="admin-about-card">
           <div className="admin-about-card-heading">
@@ -326,6 +366,7 @@ function AdminAbout() {
           </div>
 
           <div className="about-image-upload-layout">
+
             <div className="about-image-preview">
               {imagePreview ? (
                 <img
@@ -341,13 +382,12 @@ function AdminAbout() {
             </div>
 
             <div className="about-image-controls">
+
               <label className="about-upload-button">
                 <Upload size={17} />
 
                 <span>
-                  {selectedImage
-                    ? "Change Image"
-                    : "Choose Image"}
+                  {selectedImage ? "Change Image" : "Choose Image"}
                 </span>
 
                 <input
@@ -384,6 +424,7 @@ function AdminAbout() {
               <p className="about-image-help">
                 JPG, PNG or WEBP. Maximum 5MB.
               </p>
+
             </div>
           </div>
 
@@ -409,9 +450,7 @@ function AdminAbout() {
           </div>
         </section>
 
-        {/* =========================
-            PROFILE DETAILS
-        ========================= */}
+        {/* PROFILE DETAILS */}
 
         <section className="admin-about-card">
           <div className="admin-about-card-heading">
@@ -422,6 +461,7 @@ function AdminAbout() {
           </div>
 
           <div className="admin-about-grid">
+
             <div className="admin-field">
               <label>Role</label>
 
@@ -469,12 +509,11 @@ function AdminAbout() {
                 placeholder="https://..."
               />
             </div>
+
           </div>
         </section>
 
-        {/* =========================
-            STATISTICS
-        ========================= */}
+        {/* STATISTICS */}
 
         <section className="admin-about-card">
           <div className="admin-about-card-heading">
@@ -532,9 +571,7 @@ function AdminAbout() {
           </div>
         </section>
 
-        {/* =========================
-            MESSAGES
-        ========================= */}
+        {/* MESSAGES */}
 
         {error && (
           <div className="admin-about-message admin-about-error">
@@ -548,9 +585,7 @@ function AdminAbout() {
           </div>
         )}
 
-        {/* =========================
-            SAVE
-        ========================= */}
+        {/* SAVE */}
 
         <div className="admin-about-actions">
           <button
@@ -574,6 +609,7 @@ function AdminAbout() {
             )}
           </button>
         </div>
+
       </form>
     </div>
   );

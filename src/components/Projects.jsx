@@ -1,29 +1,33 @@
+
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useEffect, useState } from "react";
-import axios from "axios";
 import "./Projects.css";
-
-const API_URL = `${import.meta.env.VITE_API_URL}/api/projects`;
+import API from "../api";
 
 function Projects() {
   const [projects, setProjects] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
-
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  // FETCH PROJECTS
   useEffect(() => {
     const fetchProjects = async () => {
       try {
         setLoading(true);
         setError("");
 
-        const response = await axios.get(API_URL);
+        const response = await API.get("/projects");
 
-        setProjects(response.data);
+        const projectsData = Array.isArray(response.data)
+          ? response.data
+          : Array.isArray(response.data?.projects)
+            ? response.data.projects
+            : [];
+
+        setProjects(projectsData);
       } catch (err) {
         console.error("Failed to fetch projects:", err);
-
         setError("Unable to load projects right now.");
       } finally {
         setLoading(false);
@@ -33,10 +37,7 @@ function Projects() {
     fetchProjects();
   }, []);
 
-  /* =========================
-     NEXT PROJECT
-  ========================= */
-
+  // NEXT PROJECT
   const nextProject = () => {
     setCurrentIndex((prevIndex) =>
       projects.length > 0
@@ -45,10 +46,7 @@ function Projects() {
     );
   };
 
-  /* =========================
-     PREVIOUS PROJECT
-  ========================= */
-
+  // PREVIOUS PROJECT
   const previousProject = () => {
     setCurrentIndex((prevIndex) =>
       projects.length > 0
@@ -57,19 +55,11 @@ function Projects() {
     );
   };
 
-  /* =========================
-     KEYBOARD NAVIGATION
-  ========================= */
-
+  // KEYBOARD NAVIGATION
   useEffect(() => {
     const handleKeyDown = (event) => {
-      if (event.key === "ArrowRight") {
-        nextProject();
-      }
-
-      if (event.key === "ArrowLeft") {
-        previousProject();
-      }
+      if (event.key === "ArrowRight") nextProject();
+      if (event.key === "ArrowLeft") previousProject();
     };
 
     window.addEventListener("keydown", handleKeyDown);
@@ -77,13 +67,9 @@ function Projects() {
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
     };
-  });
+  }, [projects.length]);
 
-
-  /* =========================
-     TOUCH / SWIPE
-  ========================= */
-
+  // TOUCH / SWIPE
   const [touchStart, setTouchStart] = useState(null);
 
   const handleTouchStart = (event) => {
@@ -94,7 +80,6 @@ function Projects() {
     if (touchStart === null) return;
 
     const touchEnd = event.changedTouches[0].clientX;
-
     const difference = touchStart - touchEnd;
 
     if (Math.abs(difference) > 50) {
@@ -108,29 +93,17 @@ function Projects() {
     setTouchStart(null);
   };
 
-
   return (
-    <section
-      className="projects-section"
-      id="projects"
-    >
+    <section className="projects-section" id="projects">
 
-      {/* =========================
-          SECTION HEADING
-      ========================= */}
-
+      {/* SECTION HEADING */}
       <div className="section-heading">
         <span>03</span>
         <h2>Selected Work</h2>
       </div>
 
-
-      {/* =========================
-          INTRO
-      ========================= */}
-
+      {/* INTRO */}
       <div className="projects-intro">
-
         <h3>
           Things I've
           <span> built.</span>
@@ -141,229 +114,149 @@ function Projects() {
           design, frontend development and backend
           functionality to solve practical problems.
         </p>
-
       </div>
 
-
-      {/* =========================
-          LOADING
-      ========================= */}
-
+      {/* LOADING */}
       {loading && (
         <div className="projects-status">
           Loading projects...
         </div>
       )}
 
-
-      {/* =========================
-          ERROR
-      ========================= */}
-
+      {/* ERROR */}
       {!loading && error && (
         <div className="projects-status projects-error">
           {error}
         </div>
       )}
 
+      {/* EMPTY */}
+      {!loading && !error && projects.length === 0 && (
+        <div className="projects-status">
+          No projects available yet.
+        </div>
+      )}
 
-      {/* =========================
-          EMPTY
-      ========================= */}
+      {/* PROJECT SLIDER */}
+      {!loading && !error && projects.length > 0 && (
+        <div className="projects-slider-wrapper">
 
-      {!loading &&
-        !error &&
-        projects.length === 0 && (
-          <div className="projects-status">
-            No projects available yet.
-          </div>
-        )}
-
-
-      {/* =========================
-          PROJECT SLIDER
-      ========================= */}
-
-      {!loading &&
-        !error &&
-        projects.length > 0 && (
-
-          <div className="projects-slider-wrapper">
-
-            {/* SLIDER */}
-
+          <div
+            className="projects-slider"
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+          >
             <div
-              className="projects-slider"
-              onTouchStart={handleTouchStart}
-              onTouchEnd={handleTouchEnd}
+              className="projects-track"
+              style={{
+                transform: `translateX(-${currentIndex * 100}%)`,
+              }}
             >
+              {projects.map((project, index) => (
+                <article
+                  className="project-slide"
+                  key={project._id || index}
+                >
+                  <div className="project-card">
 
-              <div
-                className="projects-track"
-                style={{
-                  transform: `translateX(-${currentIndex * 100}%)`,
-                }}
-              >
+                    <div className="project-number">
+                      {String(index + 1).padStart(2, "0")}
+                    </div>
 
-                {projects.map((project, index) => (
+                    <div className="project-main">
 
-                  <article
-                    className="project-slide"
-                    key={project._id}
-                  >
+                      {/* CONTENT */}
+                      <div className="project-content">
 
-                    <div className="project-card">
+                        <div className="project-meta">
+                          <span className="project-category">
+                            {Array.isArray(project.techStack) &&
+                            project.techStack.length > 0
+                              ? project.techStack
+                                  .slice(0, 3)
+                                  .join(" / ")
+                                  .toUpperCase()
+                              : "PROJECT"}
+                          </span>
 
-                      {/* PROJECT NUMBER */}
-
-                      <div className="project-number">
-                        {String(index + 1).padStart(2, "0")}
-                      </div>
-
-
-                      {/* PROJECT MAIN */}
-
-                      <div className="project-main">
-
-                        {/* =========================
-                            CONTENT
-                        ========================= */}
-
-                        <div className="project-content">
-
-                          {/* META */}
-
-                          <div className="project-meta">
-
-                            <span className="project-category">
-                              {project.techStack?.length > 0
-                                ? project.techStack
-                                    .slice(0, 3)
-                                    .join(" / ")
-                                    .toUpperCase()
-                                : "PROJECT"}
+                          {project.featured && (
+                            <span className="project-featured">
+                              Featured
                             </span>
+                          )}
+                        </div>
 
-                            {project.featured && (
-                              <span className="project-featured">
-                                Featured
-                              </span>
+                        <h3>{project.title}</h3>
+
+                        <p className="project-description">
+                          {project.description}
+                        </p>
+
+                        {/* TECH STACK */}
+                        {Array.isArray(project.techStack) &&
+                          project.techStack.length > 0 && (
+                            <div className="project-tech">
+                              {project.techStack.map((tech, techIndex) => (
+                                <span key={`${project._id}-${techIndex}`}>
+                                  {tech}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+
+                        {/* LINKS */}
+                        {(project.liveUrl || project.githubUrl) && (
+                          <div className="project-links">
+
+                            {project.liveUrl && (
+                              <a
+                                href={project.liveUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="project-link"
+                              >
+                                <span>Live Demo</span>
+                                <ArrowUpRight size={17} />
+                              </a>
+                            )}
+
+                            {project.githubUrl && (
+                              <a
+                                href={project.githubUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="project-link"
+                              >
+                                <span>GitHub</span>
+                                <ArrowUpRight size={17} />
+                              </a>
                             )}
 
                           </div>
-
-
-                          {/* TITLE */}
-
-                          <h3>
-                            {project.title}
-                          </h3>
-
-
-                          {/* DESCRIPTION */}
-
-                          <p className="project-description">
-                            {project.description}
-                          </p>
-
-
-                          {/* TECH STACK */}
-
-                          {project.techStack?.length > 0 && (
-                            <div className="project-tech">
-
-                              {project.techStack.map(
-                                (tech, techIndex) => (
-                                  <span
-                                    key={`${project._id}-${techIndex}`}
-                                  >
-                                    {tech}
-                                  </span>
-                                )
-                              )}
-
-                            </div>
-                          )}
-
-
-                          {/* LINKS */}
-
-                          {(project.liveUrl ||
-                            project.githubUrl) && (
-
-                            <div className="project-links">
-
-                              {project.liveUrl && (
-                                <a
-                                  href={project.liveUrl}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                  className="project-link"
-                                >
-                                  <span>
-                                    Live Demo
-                                  </span>
-
-                                  <ArrowUpRight size={17} />
-                                </a>
-                              )}
-
-
-                              {project.githubUrl && (
-                                <a
-                                  href={project.githubUrl}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                  className="project-link"
-                                >
-                                  <span>
-                                    GitHub
-                                  </span>
-
-                                  <ArrowUpRight size={17} />
-                                </a>
-                              )}
-
-                            </div>
-                          )}
-
-                        </div>
-
-
-                        {/* =========================
-                            IMAGE
-                        ========================= */}
-
-                        {project.image && (
-                          <div className="project-image-wrapper">
-
-                            <img
-                              src={project.image}
-                              alt={project.title}
-                              className="project-image"
-                              loading="lazy"
-                            />
-
-                          </div>
                         )}
-
                       </div>
 
+                      {/* IMAGE */}
+                      {project.image && (
+                        <div className="project-image-wrapper">
+                          <img
+                            src={project.image}
+                            alt={project.title || "Project preview"}
+                            className="project-image"
+                            loading="lazy"
+                          />
+                        </div>
+                      )}
+
                     </div>
-
-                  </article>
-
-                ))}
-
-              </div>
-
+                  </div>
+                </article>
+              ))}
             </div>
+          </div>
 
-
-            {/* =========================
-                SLIDER CONTROLS
-            ========================= */}
-
+          {/* SLIDER CONTROLS */}
+          {projects.length > 1 && (
             <div className="projects-controls">
 
               <button
@@ -375,31 +268,19 @@ function Projects() {
                 <ArrowLeft size={18} />
               </button>
 
-
-              {/* DOTS */}
-
               <div className="project-dots">
-
                 {projects.map((project, index) => (
                   <button
-                    key={project._id}
+                    key={project._id || index}
                     type="button"
                     className={`project-dot ${
-                      currentIndex === index
-                        ? "active"
-                        : ""
+                      currentIndex === index ? "active" : ""
                     }`}
-                    onClick={() =>
-                      setCurrentIndex(index)
-                    }
-                    aria-label={`Go to project ${
-                      index + 1
-                    }`}
+                    onClick={() => setCurrentIndex(index)}
+                    aria-label={`Go to project ${index + 1}`}
                   />
                 ))}
-
               </div>
-
 
               <button
                 type="button"
@@ -411,10 +292,10 @@ function Projects() {
               </button>
 
             </div>
+          )}
 
-
-            {/* PROJECT COUNTER */}
-
+          {/* PROJECT COUNTER */}
+          {projects.length > 1 && (
             <div className="project-counter">
               <span>
                 {String(currentIndex + 1).padStart(2, "0")}
@@ -426,9 +307,10 @@ function Projects() {
                 {String(projects.length).padStart(2, "0")}
               </span>
             </div>
+          )}
 
-          </div>
-        )}
+        </div>
+      )}
 
     </section>
   );

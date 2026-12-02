@@ -1,5 +1,7 @@
+
 import { useEffect, useState } from "react";
-import axios from "axios";
+import API from "../api";
+
 import {
   ArrowLeft,
   Plus,
@@ -7,6 +9,7 @@ import {
   Pencil,
   X,
 } from "lucide-react";
+
 import { Link } from "react-router-dom";
 import "./AdminSkills.css";
 
@@ -23,27 +26,46 @@ function AdminSkills() {
   const [editLevel, setEditLevel] = useState("Intermediate");
 
   const [loading, setLoading] = useState(false);
+  const [fetching, setFetching] = useState(true);
+
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
   const token = localStorage.getItem("token");
 
+  /* =========================
+     FETCH SKILLS
+  ========================= */
+
   const fetchSkills = async () => {
     try {
-      const response = await axios.get(
-        "http://localhost:5000/api/skills"
-      );
+      setFetching(true);
 
-      setSkills(response.data);
+      const response = await API.get("/skills");
+
+      const skillsData = Array.isArray(response.data)
+        ? response.data
+        : Array.isArray(response.data?.skills)
+        ? response.data.skills
+        : [];
+
+      setSkills(skillsData);
+
     } catch (error) {
       console.error("Failed to fetch skills:", error);
       setError("Failed to load skills.");
+    } finally {
+      setFetching(false);
     }
   };
 
   useEffect(() => {
     fetchSkills();
   }, []);
+
+  /* =========================
+     ADD SKILL
+  ========================= */
 
   const addSkill = async (e) => {
     e.preventDefault();
@@ -58,8 +80,8 @@ function AdminSkills() {
       setError("");
       setMessage("");
 
-      await axios.post(
-        "http://localhost:5000/api/skills",
+      await API.post(
+        "/skills",
         {
           name: name.trim(),
           category: category.trim(),
@@ -79,6 +101,7 @@ function AdminSkills() {
       setMessage("Skill added successfully.");
 
       await fetchSkills();
+
     } catch (error) {
       console.error("Failed to add skill:", error);
 
@@ -91,15 +114,23 @@ function AdminSkills() {
     }
   };
 
+  /* =========================
+     START EDIT
+  ========================= */
+
   const startEdit = (skill) => {
     setEditingId(skill._id);
     setEditName(skill.name);
     setEditCategory(skill.category);
-    setEditLevel(skill.level);
+    setEditLevel(skill.level || "Intermediate");
 
     setError("");
     setMessage("");
   };
+
+  /* =========================
+     CANCEL EDIT
+  ========================= */
 
   const cancelEdit = () => {
     setEditingId(null);
@@ -107,6 +138,10 @@ function AdminSkills() {
     setEditCategory("");
     setEditLevel("Intermediate");
   };
+
+  /* =========================
+     UPDATE SKILL
+  ========================= */
 
   const updateSkill = async (e) => {
     e.preventDefault();
@@ -121,8 +156,8 @@ function AdminSkills() {
       setError("");
       setMessage("");
 
-      await axios.put(
-        `http://localhost:5000/api/skills/${editingId}`,
+      await API.put(
+        `/skills/${editingId}`,
         {
           name: editName.trim(),
           category: editCategory.trim(),
@@ -140,6 +175,7 @@ function AdminSkills() {
       setMessage("Skill updated successfully.");
 
       await fetchSkills();
+
     } catch (error) {
       console.error("Failed to update skill:", error);
 
@@ -152,31 +188,31 @@ function AdminSkills() {
     }
   };
 
+  /* =========================
+     DELETE SKILL
+  ========================= */
+
   const deleteSkill = async (id) => {
     const confirmed = window.confirm(
       "Are you sure you want to delete this skill?"
     );
 
-    if (!confirmed) {
-      return;
-    }
+    if (!confirmed) return;
 
     try {
       setError("");
       setMessage("");
 
-      await axios.delete(
-        `http://localhost:5000/api/skills/${id}`,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+      await API.delete(`/skills/${id}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
 
       setMessage("Skill deleted successfully.");
 
       await fetchSkills();
+
     } catch (error) {
       console.error("Failed to delete skill:", error);
 
@@ -187,12 +223,18 @@ function AdminSkills() {
     }
   };
 
+  /* =========================
+     UI
+  ========================= */
+
   return (
     <div className="admin-skills-page">
+
       <div className="admin-skills-liquid admin-skills-liquid-one"></div>
       <div className="admin-skills-liquid admin-skills-liquid-two"></div>
 
       <div className="admin-skills-container">
+
         <Link
           to="/admin/dashboard"
           className="admin-skills-back"
@@ -203,7 +245,9 @@ function AdminSkills() {
 
         <div className="admin-skills-title">
           <span>PORTFOLIO CONTROL</span>
+
           <h1>Manage Skills</h1>
+
           <p>
             Add, update and remove the technical skills
             displayed on your portfolio.
@@ -222,7 +266,10 @@ function AdminSkills() {
           </div>
         )}
 
+        {/* ADD / EDIT FORM */}
+
         <section className="admin-skill-panel">
+
           <div className="admin-panel-heading">
             <div>
               <h2>
@@ -241,6 +288,7 @@ function AdminSkills() {
             className="admin-skill-form"
             onSubmit={editingId ? updateSkill : addSkill}
           >
+
             <div className="admin-form-group">
               <label>Skill Name</label>
 
@@ -253,6 +301,7 @@ function AdminSkills() {
                     ? setEditName(e.target.value)
                     : setName(e.target.value)
                 }
+                required
               />
             </div>
 
@@ -262,14 +311,13 @@ function AdminSkills() {
               <input
                 type="text"
                 placeholder="e.g. Frontend"
-                value={
-                  editingId ? editCategory : category
-                }
+                value={editingId ? editCategory : category}
                 onChange={(e) =>
                   editingId
                     ? setEditCategory(e.target.value)
                     : setCategory(e.target.value)
                 }
+                required
               />
             </div>
 
@@ -291,6 +339,7 @@ function AdminSkills() {
             </div>
 
             <div className="admin-form-actions">
+
               <button
                 type="submit"
                 className="admin-save-skill"
@@ -315,11 +364,15 @@ function AdminSkills() {
                   Cancel
                 </button>
               )}
+
             </div>
           </form>
         </section>
 
+        {/* CURRENT SKILLS */}
+
         <section className="admin-skills-section">
+
           <div className="admin-skills-section-heading">
             <div>
               <span>YOUR DATA</span>
@@ -329,17 +382,23 @@ function AdminSkills() {
             <p>{skills.length} skills</p>
           </div>
 
-          {skills.length === 0 ? (
+          {fetching ? (
+            <div className="admin-empty-skills">
+              <p>Loading skills...</p>
+            </div>
+          ) : skills.length === 0 ? (
             <div className="admin-empty-skills">
               <p>No skills added yet.</p>
             </div>
           ) : (
             <div className="admin-skills-list">
+
               {skills.map((skill) => (
                 <div
                   className="admin-skill-card"
                   key={skill._id}
                 >
+
                   <div className="admin-skill-card-top">
                     <div className="admin-skill-symbol">
                       ✦
@@ -355,7 +414,9 @@ function AdminSkills() {
                   <p>{skill.category}</p>
 
                   <div className="admin-skill-actions">
+
                     <button
+                      type="button"
                       className="admin-edit-skill"
                       onClick={() => startEdit(skill)}
                     >
@@ -364,19 +425,21 @@ function AdminSkills() {
                     </button>
 
                     <button
+                      type="button"
                       className="admin-delete-skill"
-                      onClick={() =>
-                        deleteSkill(skill._id)
-                      }
+                      onClick={() => deleteSkill(skill._id)}
                     >
                       <Trash2 size={15} />
                       Delete
                     </button>
+
                   </div>
                 </div>
               ))}
+
             </div>
           )}
+
         </section>
       </div>
     </div>
