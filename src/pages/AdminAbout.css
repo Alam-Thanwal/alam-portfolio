@@ -1,0 +1,678 @@
+/* =========================
+   ADMIN ABOUT PAGE
+========================= */
+
+.admin-about-page {
+  position: relative;
+  z-index: 2;
+
+  width: min(1100px, calc(100% - 60px));
+  margin: 0 auto;
+
+  padding: 70px 0 100px;
+
+  color: #ffffff;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.admin-about-header {
+  margin-bottom: 40px;
+}
+
+.admin-about-eyebrow {
+  margin: 0 0 10px;
+
+  color: rgba(255, 255, 255, 0.38);
+
+  font-size: 10px;
+  font-weight: 600;
+
+  letter-spacing: 3px;
+}
+
+.admin-about-header h1 {
+  margin: 0;
+
+  font-size: clamp(34px, 5vw, 54px);
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+.admin-about-subtitle {
+  margin: 16px 0 0;
+
+  max-width: 600px;
+
+  color: rgba(255, 255, 255, 0.45);
+
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+
+/* =========================
+   CARD
+========================= */
+
+.admin-about-card {
+  position: relative;
+
+  margin-bottom: 24px;
+  padding: 28px;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+
+  background: rgba(255, 255, 255, 0.035);
+
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 20px 60px rgba(0, 0, 0, 0.18);
+
+  overflow: hidden;
+}
+
+.admin-about-card::before {
+  content: "";
+
+  position: absolute;
+
+  top: -100px;
+  right: -100px;
+
+  width: 220px;
+  height: 220px;
+
+  border-radius: 50%;
+
+  background: rgba(190, 70, 255, 0.08);
+
+  filter: blur(70px);
+
+  pointer-events: none;
+}
+
+
+/* =========================
+   CARD HEADING
+========================= */
+
+.admin-about-card-heading {
+  position: relative;
+  z-index: 1;
+
+  margin-bottom: 28px;
+}
+
+.admin-about-card-heading > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.admin-about-card-heading span {
+  color: rgba(255, 255, 255, 0.28);
+
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.admin-about-card-heading h2 {
+  margin: 0;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+
+/* =========================
+   FORM GRID
+========================= */
+
+.admin-about-grid {
+  position: relative;
+  z-index: 1;
+
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 22px;
+}
+
+
+/* =========================
+   FIELD
+========================= */
+
+.admin-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.admin-field-full {
+  grid-column: 1 / -1;
+}
+
+.admin-field label {
+  color: rgba(255, 255, 255, 0.48);
+
+  font-size: 10px;
+  font-weight: 600;
+
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+.admin-field input,
+.admin-field textarea {
+  width: 100%;
+
+  box-sizing: border-box;
+
+  padding: 14px 15px;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 13px;
+
+  outline: none;
+
+  color: #ffffff;
+
+  background: rgba(255, 255, 255, 0.045);
+
+  font-family: inherit;
+  font-size: 14px;
+
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.admin-field textarea {
+  min-height: 130px;
+
+  resize: vertical;
+
+  line-height: 1.7;
+}
+
+.admin-field input::placeholder,
+.admin-field textarea::placeholder {
+  color: rgba(255, 255, 255, 0.22);
+}
+
+.admin-field input:focus,
+.admin-field textarea:focus {
+  border-color: rgba(255, 255, 255, 0.25);
+
+  background: rgba(255, 255, 255, 0.065);
+
+  box-shadow:
+    0 0 0 3px rgba(255, 255, 255, 0.025);
+}
+
+
+/* =========================
+   IMAGE UPLOAD
+========================= */
+
+.about-image-upload-layout {
+  position: relative;
+  z-index: 1;
+
+  display: grid;
+
+  grid-template-columns: 260px 1fr;
+
+  gap: 28px;
+
+  align-items: center;
+
+  margin-bottom: 25px;
+}
+
+
+/* =========================
+   IMAGE PREVIEW
+========================= */
+
+.about-image-preview {
+  width: 260px;
+  height: 190px;
+
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 18px;
+
+  background: rgba(255, 255, 255, 0.035);
+
+  overflow: hidden;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.about-image-preview img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+}
+
+.about-image-empty {
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  color: rgba(255, 255, 255, 0.25);
+
+  font-size: 12px;
+}
+
+
+/* =========================
+   IMAGE CONTROLS
+========================= */
+
+.about-image-controls {
+  display: flex;
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  gap: 12px;
+}
+
+.about-upload-button,
+.about-upload-submit {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  min-height: 44px;
+
+  padding: 0 18px;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+
+  color: #ffffff;
+
+  background: rgba(255, 255, 255, 0.055);
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.about-upload-button input {
+  display: none;
+}
+
+.about-upload-button:hover,
+.about-upload-submit:hover {
+  transform: translateY(-2px);
+
+  border-color: rgba(255, 255, 255, 0.2);
+
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.about-upload-submit {
+  border-color: rgba(180, 100, 255, 0.25);
+
+  background: rgba(150, 70, 255, 0.12);
+}
+
+.about-upload-submit:disabled {
+  opacity: 0.5;
+
+  cursor: not-allowed;
+
+  transform: none;
+}
+
+.about-image-help {
+  margin: 0;
+
+  color: rgba(255, 255, 255, 0.3);
+
+  font-size: 11px;
+}
+
+
+/* =========================
+   IMAGE URL
+========================= */
+
+.admin-image-url-field {
+  position: relative;
+  z-index: 1;
+}
+
+.uploaded-url {
+  margin: 0;
+
+  color: rgba(255, 255, 255, 0.3);
+
+  font-size: 10px;
+  line-height: 1.6;
+
+  word-break: break-all;
+}
+
+.uploaded-url span {
+  color: rgba(180, 140, 255, 0.7);
+}
+
+
+/* =========================
+   STATISTICS
+========================= */
+
+.about-stats-admin {
+  position: relative;
+  z-index: 1;
+
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 15px;
+}
+
+.about-stat-admin {
+  position: relative;
+
+  padding: 20px;
+
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 17px;
+
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.about-stat-number {
+  display: block;
+
+  margin-bottom: 18px;
+
+  color: rgba(255, 255, 255, 0.2);
+
+  font-size: 10px;
+
+  letter-spacing: 2px;
+}
+
+.about-stat-admin .admin-field + .admin-field {
+  margin-top: 16px;
+}
+
+
+/* =========================
+   MESSAGES
+========================= */
+
+.admin-about-message {
+  margin-bottom: 20px;
+
+  padding: 14px 17px;
+
+  border-radius: 12px;
+
+  font-size: 13px;
+}
+
+.admin-about-error {
+  border: 1px solid rgba(255, 90, 90, 0.15);
+
+  color: rgba(255, 150, 150, 0.9);
+
+  background: rgba(255, 70, 70, 0.06);
+}
+
+.admin-about-success {
+  border: 1px solid rgba(100, 255, 170, 0.12);
+
+  color: rgba(150, 255, 195, 0.85);
+
+  background: rgba(70, 255, 150, 0.05);
+}
+
+
+/* =========================
+   SAVE BUTTON
+========================= */
+
+.admin-about-actions {
+  display: flex;
+
+  justify-content: flex-end;
+
+  margin-top: 10px;
+}
+
+.admin-about-save {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  min-height: 48px;
+
+  padding: 0 24px;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 13px;
+
+  color: #ffffff;
+
+  background: rgba(255, 255, 255, 0.08);
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.admin-about-save:hover {
+  transform: translateY(-2px);
+
+  border-color: rgba(255, 255, 255, 0.25);
+
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.admin-about-save:disabled {
+  opacity: 0.55;
+
+  cursor: not-allowed;
+
+  transform: none;
+}
+
+
+/* =========================
+   LOADING
+========================= */
+
+.admin-about-loading {
+  min-height: 400px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  color: rgba(255, 255, 255, 0.45);
+
+  font-size: 13px;
+}
+
+.admin-spin {
+  animation: adminSpin 0.9s linear infinite;
+}
+
+@keyframes adminSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 850px) {
+  .admin-about-page {
+    width: min(100% - 40px, 700px);
+
+    padding: 50px 0 70px;
+  }
+
+  .about-image-upload-layout {
+    grid-template-columns: 220px 1fr;
+  }
+
+  .about-image-preview {
+    width: 220px;
+    height: 170px;
+  }
+
+  .about-stats-admin {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 650px) {
+  .admin-about-page {
+    width: calc(100% - 30px);
+
+    padding: 35px 0 60px;
+  }
+
+  .admin-about-header {
+    margin-bottom: 28px;
+  }
+
+  .admin-about-header h1 {
+    font-size: 38px;
+  }
+
+  .admin-about-card {
+    padding: 20px;
+
+    border-radius: 19px;
+  }
+
+  .admin-about-grid {
+    grid-template-columns: 1fr;
+
+    gap: 18px;
+  }
+
+  .admin-field-full {
+    grid-column: auto;
+  }
+
+  .about-image-upload-layout {
+    grid-template-columns: 1fr;
+
+    gap: 20px;
+  }
+
+  .about-image-preview {
+    width: 100%;
+    height: 220px;
+  }
+
+  .about-image-controls {
+    width: 100%;
+  }
+
+  .about-upload-button,
+  .about-upload-submit {
+    width: 100%;
+  }
+
+  .about-stats-admin {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-about-actions {
+    justify-content: stretch;
+  }
+
+  .admin-about-save {
+    width: 100%;
+  }
+}
+
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 400px) {
+  .admin-about-page {
+    width: calc(100% - 22px);
+  }
+
+  .admin-about-card {
+    padding: 16px;
+  }
+
+  .admin-about-header h1 {
+    font-size: 32px;
+  }
+
+  .about-image-preview {
+    height: 190px;
+  }
+}

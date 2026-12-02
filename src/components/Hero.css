@@ -1,0 +1,132 @@
+.hero {
+  position: relative;
+  z-index: 2;
+
+  min-height: calc(100vh - 90px);
+
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding: 80px 0;
+}
+
+.hero-content {
+  max-width: 850px;
+}
+
+.hero-label {
+  margin-bottom: 22px;
+
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.hero h1 {
+  margin: 0;
+
+  color: #ffffff;
+  font-size: clamp(48px, 7vw, 92px);
+  line-height: 0.98;
+  letter-spacing: -4px;
+  font-weight: 700;
+}
+
+.hero h1 span {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.8);
+}
+
+.hero-description {
+  max-width: 620px;
+  margin: 30px 0;
+
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.hero-buttons {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.primary-button,
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 13px 20px;
+
+  border-radius: 12px;
+
+  text-decoration: none;
+  font-size: 14px;
+  transition: 0.3s ease;
+}
+
+.primary-button {
+  color: #111111;
+  background: #ffffff;
+}
+
+.primary-button:hover {
+  transform: translateY(-2px);
+}
+
+.secondary-button {
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.secondary-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 30px;
+  left: 0;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 12px;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .hero {
+    width: calc(100% - 30px);
+    min-height: calc(100vh - 70px);
+    padding: 60px 0;
+  }
+
+  .hero h1 {
+    font-size: clamp(44px, 13vw, 68px);
+    letter-spacing: -2px;
+  }
+
+  .hero-description {
+    font-size: 15px;
+    margin: 24px 0;
+  }
+
+  .hero-buttons {
+    flex-wrap: wrap;
+  }
+
+  .hero-scroll {
+    bottom: 18px;
+  }
+}

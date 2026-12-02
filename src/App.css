@@ -1,0 +1,62 @@
+.app {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #080808;
+}
+
+.liquid-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.liquid-blob {
+  position: absolute;
+
+  width: 420px;
+  height: 420px;
+
+  border-radius: 50%;
+
+  filter: blur(80px);
+  opacity: 0.25;
+
+  animation: liquidMove 12s ease-in-out infinite alternate;
+}
+
+.blob-one {
+  top: -100px;
+  left: -100px;
+  background: #6d5dfc;
+}
+
+.blob-two {
+  top: 35%;
+  right: -120px;
+  background: #00b7ff;
+  animation-delay: -4s;
+}
+
+.blob-three {
+  bottom: -180px;
+  left: 35%;
+  background: #ff4ecd;
+  animation-delay: -7s;
+}
+
+@keyframes liquidMove {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate(80px, -50px) scale(1.15);
+  }
+
+  100% {
+    transform: translate(-40px, 60px) scale(0.95);
+  }
+}

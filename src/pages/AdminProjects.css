@@ -1,0 +1,692 @@
+.admin-projects-page {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  padding: 40px 20px 80px;
+  background: #080808;
+  color: #fff;
+}
+
+.admin-projects-container {
+  position: relative;
+  z-index: 2;
+  width: min(1180px, 100%);
+  margin: 0 auto;
+}
+
+/* =========================
+   LIQUID BACKGROUND
+========================= */
+
+.admin-projects-liquid {
+  position: fixed;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.admin-projects-liquid-one {
+  top: -150px;
+  left: -100px;
+  background: #6d5dfc;
+}
+
+.admin-projects-liquid-two {
+  right: -120px;
+  bottom: -150px;
+  background: #ff4ecd;
+}
+
+.admin-projects-liquid-three {
+  top: 45%;
+  left: 45%;
+  background: #00b7ff;
+  opacity: 0.12;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.admin-projects-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+.admin-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  font-size: 14px;
+  margin-bottom: 25px;
+  transition: 0.25s ease;
+}
+
+.admin-back-link:hover {
+  color: #fff;
+  transform: translateX(-3px);
+}
+
+.admin-projects-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.admin-projects-heading > svg {
+  color: #a99fff;
+  flex-shrink: 0;
+}
+
+.admin-projects-label {
+  margin: 0 0 6px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #a99fff;
+  font-weight: 700;
+}
+
+.admin-projects-heading h1 {
+  margin: 0;
+  font-size: clamp(32px, 5vw, 54px);
+  line-height: 1;
+}
+
+.admin-logout-button {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.75);
+  padding: 10px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font: inherit;
+  transition: 0.25s ease;
+}
+
+.admin-logout-button:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+/* =========================
+   MESSAGES
+========================= */
+
+.admin-projects-message {
+  padding: 13px 16px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.admin-projects-message.success {
+  background: rgba(45, 220, 130, 0.1);
+  border: 1px solid rgba(45, 220, 130, 0.25);
+  color: #6ff0a7;
+}
+
+.admin-projects-message.error {
+  background: rgba(255, 70, 70, 0.1);
+  border: 1px solid rgba(255, 70, 70, 0.25);
+  color: #ff8585;
+}
+
+/* =========================
+   GLASS PANELS
+========================= */
+
+.admin-project-panel,
+.admin-projects-section {
+  padding: 26px;
+  margin-bottom: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.055);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* =========================
+   FORM HEADER
+========================= */
+
+.admin-project-panel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.admin-project-panel-header h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.admin-cancel-icon {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.admin-cancel-icon:hover {
+  background: rgba(255, 255, 255, 0.13);
+  color: #fff;
+}
+
+/* =========================
+   FORM
+========================= */
+
+.admin-project-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.admin-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-form-group label {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.admin-form-group input,
+.admin-form-group textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.28);
+  color: #fff;
+  padding: 13px 14px;
+  outline: none;
+  font: inherit;
+  transition: 0.25s ease;
+}
+
+.admin-form-group input::placeholder,
+.admin-form-group textarea::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.admin-form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.admin-form-group input:focus,
+.admin-form-group textarea:focus {
+  border-color: rgba(109, 93, 252, 0.7);
+  box-shadow: 0 0 0 3px rgba(109, 93, 252, 0.08);
+}
+
+.admin-form-group small {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 11px;
+}
+
+/* =========================
+   FILE INPUT
+========================= */
+
+.admin-form-group input[type="file"] {
+  padding: 10px;
+  cursor: pointer;
+}
+
+.admin-form-group input[type="file"]::file-selector-button {
+  margin-right: 12px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(109, 93, 252, 0.8);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  transition: 0.2s ease;
+}
+
+.admin-form-group input[type="file"]::file-selector-button:hover {
+  background: rgba(109, 93, 252, 1);
+}
+
+.admin-selected-image {
+  margin: 0;
+  font-size: 12px;
+  color: #a99fff;
+  word-break: break-all;
+}
+
+/* =========================
+   IMAGE PREVIEW
+========================= */
+
+.admin-image-preview {
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.admin-image-preview p {
+  margin: 0 0 10px;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+.admin-image-preview img {
+  display: block;
+  width: 220px;
+  max-width: 100%;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* =========================
+   FEATURED CHECKBOX
+========================= */
+
+.admin-project-checkbox {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.admin-project-checkbox input {
+  width: 17px;
+  height: 17px;
+  accent-color: #6d5dfc;
+  cursor: pointer;
+}
+
+/* =========================
+   FORM BUTTONS
+========================= */
+
+.admin-project-form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 10px;
+}
+
+.admin-save-project,
+.admin-cancel-project,
+.admin-edit-project,
+.admin-delete-project {
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 10px;
+  padding: 11px 16px;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  transition: 0.25s ease;
+}
+
+.admin-save-project {
+  background: rgba(109, 93, 252, 0.8);
+}
+
+.admin-save-project:hover {
+  background: rgba(109, 93, 252, 1);
+  transform: translateY(-1px);
+}
+
+.admin-save-project:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.admin-cancel-project {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.admin-cancel-project:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* =========================
+   PROJECT SECTION HEADER
+========================= */
+
+.admin-projects-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.admin-projects-section-header h2 {
+  margin: 7px 0 0;
+  font-size: 25px;
+}
+
+.admin-project-count {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 13px;
+}
+
+/* =========================
+   PROJECT LIST
+========================= */
+
+.admin-projects-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* =========================
+   PROJECT CARD
+========================= */
+
+.admin-project-card {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 18px;
+  background: rgba(0, 0, 0, 0.2);
+  transition: 0.25s ease;
+}
+
+.admin-project-card:hover {
+  border-color: rgba(109, 93, 252, 0.25);
+  transform: translateY(-2px);
+}
+
+/* =========================
+   PROJECT IMAGE
+========================= */
+
+.admin-project-image {
+  position: relative;
+  width: 100%;
+  height: 190px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.admin-project-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.admin-project-no-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.admin-project-featured {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: rgba(109, 93, 252, 0.85);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+/* =========================
+   PROJECT CONTENT
+========================= */
+
+.admin-project-card-content {
+  padding: 20px;
+}
+
+.admin-project-card-top h3 {
+  margin: 0 0 9px;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.admin-project-card-top p {
+  margin: 0 0 16px;
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 13px;
+  line-height: 1.7;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* =========================
+   TECH STACK
+========================= */
+
+.admin-project-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 18px;
+}
+
+.admin-project-tech span {
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: rgba(109, 93, 252, 0.12);
+  border: 1px solid rgba(109, 93, 252, 0.18);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 11px;
+}
+
+/* =========================
+   PROJECT LINKS
+========================= */
+
+.admin-project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.admin-project-links a {
+  color: #a99fff;
+  text-decoration: none;
+  font-size: 12px;
+  transition: 0.2s ease;
+}
+
+.admin-project-links a:hover {
+  color: #fff;
+}
+
+/* =========================
+   ACTIONS
+========================= */
+
+.admin-project-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.admin-edit-project {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.admin-edit-project:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.admin-delete-project {
+  background: rgba(255, 70, 70, 0.1);
+  color: #ff8b8b;
+}
+
+.admin-delete-project:hover {
+  background: rgba(255, 70, 70, 0.18);
+}
+
+/* =========================
+   EMPTY / LOADING
+========================= */
+
+.admin-projects-empty {
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.admin-projects-empty svg {
+  margin-bottom: 12px;
+  opacity: 0.6;
+}
+
+.admin-projects-empty h3 {
+  margin: 0 0 7px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.admin-projects-empty p {
+  margin: 0;
+  font-size: 13px;
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 800px) {
+  .admin-projects-header {
+    flex-direction: column;
+  }
+
+  .admin-project-form {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-project-checkbox,
+  .admin-project-form-actions {
+    grid-column: auto;
+  }
+
+  .admin-projects-list {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-logout-button {
+    align-self: flex-start;
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+  .admin-projects-page {
+    padding: 25px 14px 60px;
+  }
+
+  .admin-project-panel,
+  .admin-projects-section {
+    padding: 18px;
+    border-radius: 17px;
+  }
+
+  .admin-projects-heading {
+    align-items: flex-start;
+  }
+
+  .admin-projects-heading h1 {
+    font-size: 34px;
+  }
+
+  .admin-projects-section-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-project-form-actions,
+  .admin-project-actions {
+    flex-direction: column;
+  }
+
+  .admin-save-project,
+  .admin-cancel-project,
+  .admin-edit-project,
+  .admin-delete-project {
+    width: 100%;
+  }
+
+  .admin-project-image {
+    height: 180px;
+  }
+
+  .admin-image-preview img {
+    width: 100%;
+    height: 180px;
+  }
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 400px) {
+  .admin-projects-page {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .admin-project-panel,
+  .admin-projects-section {
+    padding: 15px;
+  }
+
+  .admin-project-card-content {
+    padding: 16px;
+  }
+
+  .admin-project-image {
+    height: 160px;
+  }
+}

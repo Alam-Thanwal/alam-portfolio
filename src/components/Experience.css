@@ -1,0 +1,725 @@
+/* =========================================================
+   EXPERIENCE SECTION
+========================================================= */
+
+.experience-section {
+  position: relative;
+  z-index: 2;
+
+  width: min(
+    1180px,
+    calc(100% - 40px)
+  );
+
+  margin: 0 auto;
+
+  padding: 120px 0;
+
+  color: #ffffff;
+
+  overscroll-behavior: contain;
+}
+
+
+/* =========================================================
+   INTRO
+========================================================= */
+
+.experience-intro {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 80px;
+
+  margin-bottom: 55px;
+}
+
+.experience-intro h3 {
+  margin: 0;
+
+  font-size: clamp(
+    38px,
+    5vw,
+    64px
+  );
+
+  line-height: 1;
+
+  letter-spacing: -2px;
+}
+
+.experience-intro h3 span {
+  color: transparent;
+
+  -webkit-text-stroke: 1px
+    rgba(255, 255, 255, 0.7);
+}
+
+.experience-intro p {
+  max-width: 450px;
+
+  margin: 0;
+
+  color: rgba(
+    255,
+    255,
+    255,
+    0.55
+  );
+
+  font-size: 15px;
+
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   STATUS
+========================================================= */
+
+.experience-status {
+  padding: 45px 20px;
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.08);
+
+  border-radius: 20px;
+
+  background: rgba(
+    255,
+    255,
+    255,
+    0.035
+  );
+
+  color: rgba(
+    255,
+    255,
+    255,
+    0.55
+  );
+
+  text-align: center;
+
+  font-size: 14px;
+
+  backdrop-filter: blur(18px);
+
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.experience-error {
+  color: rgba(
+    255,
+    150,
+    150,
+    0.85
+  );
+}
+
+
+/* =========================================================
+   SLIDER WRAPPER
+========================================================= */
+
+.experience-slider-wrapper {
+  position: relative;
+
+  width: 100%;
+}
+
+
+/* =========================================================
+   SLIDER
+========================================================= */
+
+.experience-slider {
+  width: 100%;
+
+  overflow: hidden;
+
+  border-radius: 24px;
+
+  touch-action: pan-y;
+}
+
+
+/* =========================================================
+   TRACK
+========================================================= */
+
+.experience-track {
+  display: flex;
+
+  width: 100%;
+
+  transition:
+    transform 0.65s
+    cubic-bezier(
+      0.77,
+      0,
+      0.175,
+      1
+    );
+
+  will-change: transform;
+}
+
+
+/* =========================================================
+   SLIDE
+========================================================= */
+
+.experience-slide {
+  flex: 0 0 100%;
+
+  width: 100%;
+
+  min-width: 100%;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.experience-card {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns:
+    60px
+    minmax(0, 1fr);
+
+  gap: 25px;
+
+  min-height: 330px;
+
+  padding: 35px;
+
+  box-sizing: border-box;
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.09);
+
+  border-radius: 24px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.055),
+      rgba(255, 255, 255, 0.025)
+    );
+
+  backdrop-filter: blur(22px);
+
+  -webkit-backdrop-filter: blur(22px);
+
+  overflow: hidden;
+
+  box-shadow:
+    inset 0 1px 0
+      rgba(255, 255, 255, 0.04),
+    0 25px 70px
+      rgba(0, 0, 0, 0.2);
+}
+
+
+/* =========================================================
+   CARD LIGHT
+========================================================= */
+
+.experience-card::before {
+  content: "";
+
+  position: absolute;
+
+  width: 320px;
+
+  height: 320px;
+
+  right: -160px;
+
+  bottom: -180px;
+
+  border-radius: 50%;
+
+  background:
+    rgba(80, 180, 255, 0.08);
+
+  filter: blur(80px);
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   NUMBER
+========================================================= */
+
+.experience-number {
+  position: relative;
+
+  z-index: 2;
+
+  padding-top: 5px;
+
+  color: rgba(
+    255,
+    255,
+    255,
+    0.3
+  );
+
+  font-size: 13px;
+
+  letter-spacing: 1px;
+}
+
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.experience-content {
+  position: relative;
+
+  z-index: 2;
+
+  min-width: 0;
+}
+
+
+/* =========================================================
+   TOP
+========================================================= */
+
+.experience-top {
+  display: flex;
+
+  align-items: flex-start;
+
+  justify-content: space-between;
+
+  gap: 30px;
+}
+
+.experience-role {
+  display: inline-block;
+
+  margin-bottom: 8px;
+
+  color: rgba(
+    255,
+    255,
+    255,
+    0.5
+  );
+
+  font-size: 12px;
+
+  letter-spacing: 0.5px;
+}
+
+.experience-top h3 {
+  margin: 0;
+
+  font-size: clamp(
+    28px,
+    4vw,
+    48px
+  );
+
+  letter-spacing: -1.5px;
+
+  line-height: 1.05;
+}
+
+.experience-location {
+  margin: 9px 0 0;
+
+  color: rgba(
+    255,
+    255,
+    255,
+    0.35
+  );
+
+  font-size: 12px;
+}
+
+
+/* =========================================================
+   DATES
+========================================================= */
+
+.experience-dates {
+  flex-shrink: 0;
+
+  padding: 8px 12px;
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.09);
+
+  border-radius: 100px;
+
+  color: rgba(
+    255,
+    255,
+    255,
+    0.45
+  );
+
+  font-size: 10px;
+
+  letter-spacing: 0.5px;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.experience-description {
+  max-width: 750px;
+
+  margin: 28px 0 0;
+
+  color: rgba(
+    255,
+    255,
+    255,
+    0.52
+  );
+
+  font-size: 14px;
+
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   TECHNOLOGIES
+========================================================= */
+
+.experience-tech {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  margin-top: 25px;
+}
+
+.experience-tech span {
+  padding: 6px 10px;
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.06);
+
+  border-radius: 7px;
+
+  background:
+    rgba(255, 255, 255, 0.04);
+
+  color: rgba(
+    255,
+    255,
+    255,
+    0.45
+  );
+
+  font-size: 11px;
+}
+
+
+/* =========================================================
+   CONTROLS
+========================================================= */
+
+.experience-controls {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 25px;
+
+  margin-top: 28px;
+}
+
+
+/* =========================================================
+   ARROWS
+========================================================= */
+
+.experience-arrow {
+  width: 44px;
+
+  height: 44px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.12);
+
+  border-radius: 50%;
+
+  background:
+    rgba(255, 255, 255, 0.045);
+
+  color: #ffffff;
+
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.experience-arrow:hover {
+  background:
+    rgba(255, 255, 255, 0.12);
+
+  border-color:
+    rgba(255, 255, 255, 0.25);
+
+  transform: scale(1.06);
+}
+
+.experience-arrow:active {
+  transform: scale(0.94);
+}
+
+
+/* =========================================================
+   DOTS
+========================================================= */
+
+.experience-dots {
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+}
+
+.experience-dot {
+  width: 7px;
+
+  height: 7px;
+
+  padding: 0;
+
+  border: none;
+
+  border-radius: 50%;
+
+  background:
+    rgba(255, 255, 255, 0.2);
+
+  cursor: pointer;
+
+  transition:
+    width 0.3s ease,
+    background 0.3s ease;
+}
+
+.experience-dot:hover {
+  background:
+    rgba(255, 255, 255, 0.55);
+}
+
+.experience-dot.active {
+  width: 24px;
+
+  border-radius: 20px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 0 12px
+      rgba(255, 255, 255, 0.35);
+}
+
+
+/* =========================================================
+   COUNTER
+========================================================= */
+
+.experience-counter {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 10px;
+
+  margin-top: 14px;
+
+  color: rgba(
+    255,
+    255,
+    255,
+    0.3
+  );
+
+  font-size: 10px;
+
+  letter-spacing: 1px;
+}
+
+.experience-counter span:first-child {
+  color: rgba(
+    255,
+    255,
+    255,
+    0.75
+  );
+}
+
+.experience-counter-line {
+  width: 35px;
+
+  height: 1px;
+
+  background:
+    rgba(255, 255, 255, 0.15);
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
+  .experience-intro {
+    gap: 45px;
+  }
+
+  .experience-card {
+    grid-template-columns:
+      45px
+      minmax(0, 1fr);
+
+    padding: 28px;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+  .experience-section {
+    width: calc(100% - 30px);
+
+    padding: 80px 0;
+  }
+
+  .experience-intro {
+    grid-template-columns: 1fr;
+
+    gap: 25px;
+
+    margin-bottom: 35px;
+  }
+
+  .experience-card {
+    display: block;
+
+    min-height: auto;
+
+    padding: 22px;
+
+    border-radius: 20px;
+  }
+
+  .experience-number {
+    margin-bottom: 20px;
+
+    padding-top: 0;
+  }
+
+  .experience-top {
+    flex-direction: column;
+
+    gap: 16px;
+  }
+
+  .experience-dates {
+    width: fit-content;
+  }
+
+  .experience-description {
+    font-size: 13px;
+
+    margin-top: 22px;
+  }
+
+  .experience-controls {
+    gap: 18px;
+
+    margin-top: 20px;
+  }
+
+  .experience-arrow {
+    width: 40px;
+
+    height: 40px;
+  }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+  .experience-section {
+    width: calc(100% - 24px);
+
+    padding: 65px 0;
+  }
+
+  .experience-card {
+    padding: 18px;
+
+    border-radius: 18px;
+  }
+
+  .experience-top h3 {
+    font-size: 30px;
+  }
+
+  .experience-arrow {
+    width: 38px;
+
+    height: 38px;
+  }
+
+  .experience-dot.active {
+    width: 20px;
+  }
+
+}

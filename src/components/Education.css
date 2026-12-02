@@ -1,0 +1,703 @@
+/* =========================================================
+   EDUCATION SECTION
+========================================================= */
+
+.education-section {
+  position: relative;
+  z-index: 2;
+
+  width: min(
+    1180px,
+    calc(100% - 40px)
+  );
+
+  margin: 0 auto;
+
+  padding: 120px 0;
+
+  color: #ffffff;
+
+  overscroll-behavior: contain;
+}
+
+
+/* =========================================================
+   INTRO
+========================================================= */
+
+.education-intro {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 80px;
+
+  margin-bottom: 70px;
+}
+
+.education-intro h3 {
+  margin: 0;
+
+  font-size: clamp(
+    42px,
+    6vw,
+    76px
+  );
+
+  line-height: 0.95;
+
+  letter-spacing: -0.04em;
+}
+
+.education-intro h3 span {
+  display: block;
+
+  opacity: 0.35;
+}
+
+.education-intro p {
+  max-width: 480px;
+
+  margin: 10px 0 0;
+
+  color: rgba(
+    255,
+    255,
+    255,
+    0.58
+  );
+
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   STATUS
+========================================================= */
+
+.education-status {
+  padding: 40px 20px;
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.08);
+
+  border-radius: 20px;
+
+  background:
+    rgba(255, 255, 255, 0.035);
+
+  text-align: center;
+
+  color: rgba(
+    255,
+    255,
+    255,
+    0.45
+  );
+
+  backdrop-filter: blur(18px);
+
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.education-error {
+  color: rgba(
+    255,
+    120,
+    120,
+    0.8
+  );
+}
+
+
+/* =========================================================
+   SLIDER WRAPPER
+========================================================= */
+
+.education-slider-wrapper {
+  position: relative;
+
+  width: 100%;
+}
+
+
+/* =========================================================
+   SLIDER
+========================================================= */
+
+.education-slider {
+  width: 100%;
+
+  overflow: hidden;
+
+  border-radius: 24px;
+
+  touch-action: pan-y;
+}
+
+
+/* =========================================================
+   TRACK
+========================================================= */
+
+.education-track {
+  display: flex;
+
+  width: 100%;
+
+  transition:
+    transform 0.65s
+    cubic-bezier(
+      0.77,
+      0,
+      0.175,
+      1
+    );
+
+  will-change: transform;
+}
+
+
+/* =========================================================
+   SLIDE
+========================================================= */
+
+.education-slide {
+  flex: 0 0 100%;
+
+  width: 100%;
+
+  min-width: 100%;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.education-card {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns:
+    70px
+    minmax(0, 1fr);
+
+  gap: 25px;
+
+  min-height: 320px;
+
+  padding: 35px;
+
+  box-sizing: border-box;
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.1);
+
+  border-radius: 24px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.055),
+      rgba(255, 255, 255, 0.025)
+    );
+
+  backdrop-filter: blur(22px);
+
+  -webkit-backdrop-filter: blur(22px);
+
+  overflow: hidden;
+
+  box-shadow:
+    inset 0 1px 0
+      rgba(255, 255, 255, 0.04),
+    0 25px 70px
+      rgba(0, 0, 0, 0.2);
+}
+
+
+/* =========================================================
+   LIQUID LIGHT
+========================================================= */
+
+.education-card::before {
+  content: "";
+
+  position: absolute;
+
+  width: 330px;
+
+  height: 330px;
+
+  right: -160px;
+
+  bottom: -180px;
+
+  border-radius: 50%;
+
+  background:
+    rgba(80, 180, 255, 0.08);
+
+  filter: blur(80px);
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   NUMBER
+========================================================= */
+
+.education-number {
+  position: relative;
+
+  z-index: 2;
+
+  padding-top: 5px;
+
+  color: rgba(
+    255,
+    255,
+    255,
+    0.35
+  );
+
+  font-size: 13px;
+
+  letter-spacing: 1px;
+}
+
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.education-content {
+  position: relative;
+
+  z-index: 2;
+
+  min-width: 0;
+}
+
+
+/* =========================================================
+   TOP
+========================================================= */
+
+.education-top {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: flex-start;
+
+  gap: 30px;
+}
+
+
+/* =========================================================
+   DEGREE
+========================================================= */
+
+.education-degree {
+  display: block;
+
+  margin-bottom: 10px;
+
+  font-size: 12px;
+
+  letter-spacing: 0.12em;
+
+  text-transform: uppercase;
+
+  color: rgba(
+    255,
+    255,
+    255,
+    0.48
+  );
+}
+
+
+/* =========================================================
+   INSTITUTION
+========================================================= */
+
+.education-top h3 {
+  margin: 0;
+
+  font-size: clamp(
+    28px,
+    4vw,
+    46px
+  );
+
+  line-height: 1.05;
+
+  letter-spacing: -1.5px;
+}
+
+
+/* =========================================================
+   LOCATION
+========================================================= */
+
+.education-location {
+  margin: 9px 0 0;
+
+  color: rgba(
+    255,
+    255,
+    255,
+    0.45
+  );
+
+  font-size: 14px;
+}
+
+
+/* =========================================================
+   DATES
+========================================================= */
+
+.education-dates {
+  flex-shrink: 0;
+
+  white-space: nowrap;
+
+  padding: 8px 12px;
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.09);
+
+  border-radius: 100px;
+
+  color: rgba(
+    255,
+    255,
+    255,
+    0.45
+  );
+
+  font-size: 11px;
+
+  letter-spacing: 0.5px;
+}
+
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.education-description {
+  max-width: 800px;
+
+  margin: 28px 0 0;
+
+  color: rgba(
+    255,
+    255,
+    255,
+    0.58
+  );
+
+  font-size: 14px;
+
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   CONTROLS
+========================================================= */
+
+.education-controls {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 25px;
+
+  margin-top: 28px;
+}
+
+
+/* =========================================================
+   ARROWS
+========================================================= */
+
+.education-arrow {
+  width: 44px;
+
+  height: 44px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.12);
+
+  border-radius: 50%;
+
+  background:
+    rgba(255, 255, 255, 0.045);
+
+  color: #ffffff;
+
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.education-arrow:hover {
+  background:
+    rgba(255, 255, 255, 0.12);
+
+  border-color:
+    rgba(255, 255, 255, 0.25);
+
+  transform: scale(1.06);
+}
+
+.education-arrow:active {
+  transform: scale(0.94);
+}
+
+
+/* =========================================================
+   DOTS
+========================================================= */
+
+.education-dots {
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+}
+
+.education-dot {
+  width: 7px;
+
+  height: 7px;
+
+  padding: 0;
+
+  border: none;
+
+  border-radius: 50%;
+
+  background:
+    rgba(255, 255, 255, 0.2);
+
+  cursor: pointer;
+
+  transition:
+    width 0.3s ease,
+    background 0.3s ease;
+}
+
+.education-dot:hover {
+  background:
+    rgba(255, 255, 255, 0.55);
+}
+
+.education-dot.active {
+  width: 24px;
+
+  border-radius: 20px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 0 12px
+      rgba(255, 255, 255, 0.35);
+}
+
+
+/* =========================================================
+   COUNTER
+========================================================= */
+
+.education-counter {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 10px;
+
+  margin-top: 14px;
+
+  color: rgba(
+    255,
+    255,
+    255,
+    0.3
+  );
+
+  font-size: 10px;
+
+  letter-spacing: 1px;
+}
+
+.education-counter span:first-child {
+  color: rgba(
+    255,
+    255,
+    255,
+    0.75
+  );
+}
+
+.education-counter-line {
+  width: 35px;
+
+  height: 1px;
+
+  background:
+    rgba(255, 255, 255, 0.15);
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
+  .education-intro {
+    gap: 45px;
+  }
+
+  .education-card {
+    grid-template-columns:
+      45px
+      minmax(0, 1fr);
+
+    padding: 28px;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+  .education-section {
+    width: calc(100% - 30px);
+
+    padding: 90px 0;
+  }
+
+  .education-intro {
+    grid-template-columns: 1fr;
+
+    gap: 25px;
+
+    margin-bottom: 45px;
+  }
+
+  .education-card {
+    display: block;
+
+    min-height: auto;
+
+    padding: 22px;
+
+    border-radius: 20px;
+  }
+
+  .education-number {
+    margin-bottom: 20px;
+
+    padding-top: 0;
+  }
+
+  .education-top {
+    flex-direction: column;
+
+    gap: 16px;
+  }
+
+  .education-dates {
+    width: fit-content;
+
+    white-space: normal;
+  }
+
+  .education-top h3 {
+    font-size: 30px;
+  }
+
+  .education-description {
+    font-size: 13px;
+
+    margin-top: 22px;
+  }
+
+  .education-controls {
+    gap: 18px;
+
+    margin-top: 20px;
+  }
+
+  .education-arrow {
+    width: 40px;
+
+    height: 40px;
+  }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+  .education-section {
+    width: calc(100% - 24px);
+
+    padding: 65px 0;
+  }
+
+  .education-card {
+    padding: 18px;
+
+    border-radius: 18px;
+  }
+
+  .education-top h3 {
+    font-size: 27px;
+  }
+
+  .education-arrow {
+    width: 38px;
+
+    height: 38px;
+  }
+
+  .education-dot.active {
+    width: 20px;
+  }
+
+}

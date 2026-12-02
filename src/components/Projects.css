@@ -1,0 +1,756 @@
+/* =========================================================
+   PROJECTS SECTION
+========================================================= */
+
+.projects-section {
+  position: relative;
+  z-index: 2;
+
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+
+  padding: 120px 0;
+
+  color: #ffffff;
+}
+
+
+/* =========================================================
+   INTRO
+========================================================= */
+
+.projects-intro {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 80px;
+
+  margin-bottom: 55px;
+}
+
+.projects-intro h3 {
+  margin: 0;
+
+  font-size: clamp(38px, 5vw, 64px);
+
+  line-height: 1;
+
+  letter-spacing: -2px;
+}
+
+.projects-intro h3 span {
+  color: transparent;
+
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.7);
+}
+
+.projects-intro p {
+  max-width: 450px;
+
+  margin: 0;
+
+  color: rgba(255, 255, 255, 0.55);
+
+  font-size: 15px;
+
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   STATUS
+========================================================= */
+
+.projects-status {
+  padding: 45px 20px;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  border-radius: 20px;
+
+  background: rgba(255, 255, 255, 0.035);
+
+  color: rgba(255, 255, 255, 0.55);
+
+  text-align: center;
+
+  font-size: 14px;
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.projects-error {
+  color: rgba(255, 150, 150, 0.85);
+}
+
+
+/* =========================================================
+   SLIDER WRAPPER
+========================================================= */
+
+.projects-slider-wrapper {
+  position: relative;
+
+  width: 100%;
+}
+
+
+/* =========================================================
+   SLIDER
+========================================================= */
+
+.projects-slider {
+  width: 100%;
+
+  overflow: hidden;
+
+  border-radius: 24px;
+}
+
+
+/* =========================================================
+   TRACK
+========================================================= */
+
+.projects-track {
+  display: flex;
+
+  width: 100%;
+
+  transition:
+    transform 0.65s cubic-bezier(0.77, 0, 0.175, 1);
+
+  will-change: transform;
+}
+
+
+/* =========================================================
+   SLIDE
+========================================================= */
+
+.project-slide {
+  flex: 0 0 100%;
+
+  width: 100%;
+
+  min-width: 100%;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   PROJECT CARD
+========================================================= */
+
+.project-card {
+  position: relative;
+
+  width: 100%;
+
+  min-height: 465px;
+
+  padding: 30px;
+
+  box-sizing: border-box;
+
+  border: 1px solid rgba(255, 255, 255, 0.09);
+
+  border-radius: 24px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.055),
+      rgba(255, 255, 255, 0.025)
+    );
+
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+
+  overflow: hidden;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 25px 70px rgba(0, 0, 0, 0.2);
+}
+
+
+/* CARD LIGHT */
+
+.project-card::before {
+  content: "";
+
+  position: absolute;
+
+  width: 320px;
+  height: 320px;
+
+  right: -160px;
+  bottom: -180px;
+
+  border-radius: 50%;
+
+  background: rgba(80, 180, 255, 0.08);
+
+  filter: blur(80px);
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   NUMBER
+========================================================= */
+
+.project-number {
+  position: relative;
+  z-index: 2;
+
+  margin-bottom: 25px;
+
+  color: rgba(255, 255, 255, 0.32);
+
+  font-size: 13px;
+
+  letter-spacing: 1px;
+}
+
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+.project-main {
+  position: relative;
+  z-index: 2;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    380px;
+
+  gap: 55px;
+
+  align-items: center;
+}
+
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.project-content {
+  min-width: 0;
+}
+
+
+/* =========================================================
+   META
+========================================================= */
+
+.project-meta {
+  display: flex;
+
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  margin-bottom: 20px;
+}
+
+.project-category {
+  display: inline-flex;
+
+  align-items: center;
+
+  width: fit-content;
+
+  padding: 7px 11px;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  border-radius: 100px;
+
+  color: rgba(255, 255, 255, 0.5);
+
+  font-size: 10px;
+
+  letter-spacing: 1.5px;
+}
+
+.project-featured {
+  padding: 6px 10px;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  border-radius: 100px;
+
+  color: rgba(255, 255, 255, 0.65);
+
+  font-size: 10px;
+
+  letter-spacing: 1px;
+}
+
+
+/* =========================================================
+   TITLE
+========================================================= */
+
+.project-content h3 {
+  margin: 0 0 16px;
+
+  font-size: clamp(32px, 4vw, 52px);
+
+  line-height: 1.02;
+
+  letter-spacing: -2px;
+}
+
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.project-description {
+  max-width: 650px;
+
+  margin: 0;
+
+  color: rgba(255, 255, 255, 0.52);
+
+  font-size: 14px;
+
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   TECH
+========================================================= */
+
+.project-tech {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  margin-top: 25px;
+}
+
+.project-tech span {
+  padding: 6px 10px;
+
+  border: 1px solid rgba(255, 255, 255, 0.07);
+
+  border-radius: 7px;
+
+  background: rgba(255, 255, 255, 0.04);
+
+  color: rgba(255, 255, 255, 0.45);
+
+  font-size: 11px;
+}
+
+
+/* =========================================================
+   IMAGE
+========================================================= */
+
+.project-image-wrapper {
+  width: 100%;
+
+  height: 250px;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  border-radius: 18px;
+
+  background: rgba(0, 0, 0, 0.25);
+
+  overflow: hidden;
+
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.3);
+}
+
+.project-image {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition:
+    transform 0.6s ease;
+}
+
+.project-card:hover .project-image {
+  transform: scale(1.05);
+}
+
+
+/* =========================================================
+   LINKS
+========================================================= */
+
+.project-links {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  margin-top: 28px;
+}
+
+.project-link {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  padding: 11px 15px;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  border-radius: 10px;
+
+  background: rgba(255, 255, 255, 0.05);
+
+  color: #ffffff;
+
+  text-decoration: none;
+
+  font-size: 12px;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.project-link:hover {
+  background: #ffffff;
+
+  color: #111111;
+
+  transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   CONTROLS
+========================================================= */
+
+.projects-controls {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 25px;
+
+  margin-top: 28px;
+}
+
+
+/* =========================================================
+   ARROWS
+========================================================= */
+
+.project-arrow {
+  width: 44px;
+  height: 44px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.045);
+
+  color: #ffffff;
+
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.project-arrow:hover {
+  background: rgba(255, 255, 255, 0.12);
+
+  border-color: rgba(255, 255, 255, 0.25);
+
+  transform: scale(1.06);
+}
+
+.project-arrow:active {
+  transform: scale(0.94);
+}
+
+
+/* =========================================================
+   DOTS
+========================================================= */
+
+.project-dots {
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+}
+
+.project-dot {
+  width: 7px;
+  height: 7px;
+
+  padding: 0;
+
+  border: none;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.2);
+
+  cursor: pointer;
+
+  transition:
+    width 0.3s ease,
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.project-dot:hover {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.project-dot.active {
+  width: 24px;
+
+  border-radius: 20px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 0 12px rgba(255, 255, 255, 0.35);
+}
+
+
+/* =========================================================
+   COUNTER
+========================================================= */
+
+.project-counter {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  margin-top: 14px;
+
+  color: rgba(255, 255, 255, 0.3);
+
+  font-size: 10px;
+
+  letter-spacing: 1px;
+}
+
+.project-counter span:first-child {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.project-counter-line {
+  width: 35px;
+  height: 1px;
+
+  background: rgba(255, 255, 255, 0.15);
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+
+  .project-main {
+    grid-template-columns:
+      minmax(0, 1fr)
+      320px;
+
+    gap: 35px;
+  }
+
+  .project-card {
+    min-height: 430px;
+
+    padding: 26px;
+  }
+
+  .project-image-wrapper {
+    height: 220px;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+  .projects-section {
+    width: calc(100% - 30px);
+
+    padding: 80px 0;
+  }
+
+  .projects-intro {
+    grid-template-columns: 1fr;
+
+    gap: 25px;
+
+    margin-bottom: 35px;
+  }
+
+  .projects-intro h3 {
+    font-size: clamp(38px, 12vw, 54px);
+  }
+
+  .projects-intro p {
+    max-width: 100%;
+  }
+
+
+  /* CARD */
+
+  .project-card {
+    min-height: auto;
+
+    padding: 20px;
+
+    border-radius: 20px;
+  }
+
+
+  /* MAIN */
+
+  .project-main {
+    display: flex;
+
+    flex-direction: column-reverse;
+
+    align-items: stretch;
+
+    gap: 25px;
+  }
+
+
+  /* IMAGE */
+
+  .project-image-wrapper {
+    width: 100%;
+
+    height: 220px;
+
+    border-radius: 15px;
+  }
+
+
+  /* TITLE */
+
+  .project-content h3 {
+    font-size: clamp(30px, 9vw, 42px);
+  }
+
+
+  /* DESCRIPTION */
+
+  .project-description {
+    font-size: 13px;
+  }
+
+
+  /* CONTROLS */
+
+  .projects-controls {
+    gap: 18px;
+
+    margin-top: 20px;
+  }
+
+  .project-arrow {
+    width: 40px;
+    height: 40px;
+  }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+  .projects-section {
+    width: calc(100% - 24px);
+
+    padding: 65px 0;
+  }
+
+  .project-card {
+    padding: 16px;
+
+    border-radius: 18px;
+  }
+
+  .project-image-wrapper {
+    height: 190px;
+  }
+
+  .project-links {
+    flex-direction: column;
+  }
+
+  .project-link {
+    justify-content: center;
+
+    width: 100%;
+  }
+
+  .project-arrow {
+    width: 38px;
+    height: 38px;
+  }
+
+  .project-dots {
+    gap: 5px;
+  }
+
+  .project-dot.active {
+    width: 20px;
+  }
+
+}
